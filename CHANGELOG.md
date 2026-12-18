@@ -1,5 +1,15 @@
 # voltlog-io
 
+## 1.0.11
+
+### Patch Changes
+
+- fix: export `HeapUsageOptions`, `IpMiddlewareOptions` and `package.json`
+
+  - **`HeapUsageOptions` and `IpMiddlewareOptions` can be imported.** `heapUsageMiddleware` and `ipMiddleware` took them, but `voltlog-io` did not export them, so `import type { HeapUsageOptions } from "voltlog-io"` failed with TS2459 and TS2724. Every other middleware's options were already exported.
+  - **`voltlog-io/package.json` can be read.** `require("voltlog-io/package.json")`, which tools use to read a package's version, threw `ERR_PACKAGE_PATH_NOT_EXPORTED`. It is now in `exports`.
+  - **A release tag must match `package.json`.** The publish workflow copied the tag's version into `package.json`, so a tag on the wrong commit published that commit's code under the new version, as happened with 1.0.9. It now stops before installing, with an error naming both versions.
+
 ## 1.0.10
 
 ### Patch Changes

@@ -32,6 +32,18 @@ jobs:
           node-version: "20"
           registry-url: "https://registry.npmjs.org"
 
+      # Publishing the tagged commit as the tag's version once shipped 1.0.8's
+      # code as 1.0.9: the tag pointed at a commit whose package.json was 1.0.8.
+      - name: Check the tag matches package.json
+        run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::Tag v$TAG_VERSION points at a commit whose package.json version is $PKG_VERSION. Tag the commit that bumps package.json to $TAG_VERSION."
+            exit 1
+          fi
+          echo "Tag and package.json are both $PKG_VERSION."
+
       - name: Install dependencies
         run: npm ci
 
@@ -58,11 +70,6 @@ jobs:
             echo "tag=latest" >> $GITHUB_OUTPUT
           fi
           echo "Publishing $VERSION with tag: $(cat $GITHUB_OUTPUT | grep tag | cut -d= -f2)"
-
-      - name: Sync version from git tag to package.json
-        run: |
-          VERSION="${GITHUB_REF#refs/tags/v}"
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
 
       - name: Publish to npm
         run: npm publish --provenance --access public --tag ${{ steps.dist-tag.outputs.tag }}

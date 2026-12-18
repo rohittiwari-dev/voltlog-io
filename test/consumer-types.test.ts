@@ -75,3 +75,11 @@ describe("the published types compile in a consumer project", () => {
       expect(output).toBe("");
   });
 });
+
+describe("package.json", () => {
+  it("can be read by a consumer, as tools read a package's version", () => {
+    const consumer = createRequire(join(dir, "index.js"));
+    const pkg = consumer("voltlog-io/package.json") as { name: string };
+    expect(pkg.name).toBe("voltlog-io");
+  });
+});

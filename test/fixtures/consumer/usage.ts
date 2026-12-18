@@ -1,5 +1,7 @@
 import {
   createLogger,
+  type HeapUsageOptions,
+  type IpMiddlewareOptions,
   type Logger,
   type LogEntry,
   type LoggerOptions,
@@ -26,3 +28,7 @@ export const recent: LogEntry[] = ringBufferTransport({
 
 export const browserLogger = createClientLogger({ level: undefined });
 export const toServerEntry = (entry: ClientLogEntry): LogEntry => entry;
+
+// Middleware options can be named, as every other middleware's are.
+export const heap: HeapUsageOptions = {};
+export const ip: IpMiddlewareOptions = {};
