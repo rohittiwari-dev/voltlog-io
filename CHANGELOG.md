@@ -1,6 +1,6 @@
 # voltlog-io
 
-## 1.0.9
+## 1.0.10
 
 ### Patch Changes
 
@@ -13,6 +13,12 @@
   - **Options accept `undefined`.** Every optional field of `LoggerOptions` and the middleware and transport options is typed `| undefined`. Under `exactOptionalPropertyTypes`, `level: env.X ? "DEBUG" : undefined` compiles. An option given as `undefined` keeps its default, as it already did at run time.
   - **`voltlog-io/client` types resolve under `node10`.** `typesVersions` maps `client` to `dist/browser/client.d.ts`. Before, `import type { LogEntry } from "voltlog-io/client"` failed with TS2307 under `moduleResolution: node10`, the default for `module: commonjs` before TypeScript 6, in user code and in the declarations of packages that use it.
   - **ES modules get the ES module declarations.** Each entry in `exports` gives `import` its `.d.mts` and `require` its `.d.ts`. Before, one `.d.ts` served both. Runtime files are unchanged.
+
+## 1.0.9
+
+### Patch Changes
+
+- Published by mistake from the 1.0.8 code: its tag pointed at the 1.0.8 commit. It contains none of the changes listed under 1.0.10, and is deprecated. Use 1.0.10.
 
 ## 1.0.8
 
