@@ -27,21 +27,21 @@ export interface WebhookTransportOptions {
   /** Target URL to POST log entries to */
   url: string;
   /** HTTP method (default: POST) */
-  method?: string;
+  method?: string | undefined;
   /** Additional HTTP headers */
-  headers?: Record<string, string>;
+  headers?: Record<string, string> | undefined;
   /** Number of entries to batch before sending (default: 1 = no batching) */
-  batchSize?: number;
+  batchSize?: number | undefined;
   /** Max time in ms to wait before flushing a partial batch (default: 5000) */
-  flushIntervalMs?: number;
+  flushIntervalMs?: number | undefined;
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Custom body serializer. Default: JSON.stringify({ entries: [...] }) */
-  serializer?: (entries: LogEntry[]) => string;
+  serializer?: ((entries: LogEntry[]) => string) | undefined;
   /** Retry failed requests (default: false) */
-  retry?: boolean;
+  retry?: boolean | undefined;
   /** Max retries (default: 3) */
-  maxRetries?: number;
+  maxRetries?: number | undefined;
 }
 
 /**

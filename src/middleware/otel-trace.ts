@@ -36,11 +36,13 @@ export interface OtelTraceMiddlewareOptions {
    * If not provided, we attempt `require('@opentelemetry/api')` or dynamic import.
    * This allows the middleware to work without a hard dependency.
    */
-  traceApi?: {
-    trace: {
-      getActiveSpan: () => unknown;
-    };
-  };
+  traceApi?:
+    | {
+        trace: {
+          getActiveSpan: () => unknown;
+        };
+      }
+    | undefined;
 }
 
 /**

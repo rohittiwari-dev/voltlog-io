@@ -13,13 +13,13 @@ export interface LokiTransportOptions {
   /** Loki URL (e.g. http://localhost:3100) */
   host: string;
   /** Basic Auth username */
-  basicAuthUser?: string;
+  basicAuthUser?: string | undefined;
   /** Basic Auth password/token */
-  basicAuthPassword?: string;
+  basicAuthPassword?: string | undefined;
   /** Tenant ID (header X-Scope-OrgID) */
-  tenantId?: string;
+  tenantId?: string | undefined;
   /** Static labels to attach to every stream (e.g. { app: 'volt-server' }) */
-  labels?: Record<string, string>;
+  labels?: Record<string, string> | undefined;
   /**
    * Extract dynamic labels from each log entry.
    * These are merged with static labels and used as Loki stream labels.
@@ -31,17 +31,17 @@ export interface LokiTransportOptions {
    * Include context, error, and correlationId in the Loki log payload.
    * Default: true
    */
-  includeMetadata?: boolean;
+  includeMetadata?: boolean | undefined;
   /** Transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Batch size (default: 10) */
-  batchSize?: number;
+  batchSize?: number | undefined;
   /** Batch interval ms (default: 5000) */
-  interval?: number;
+  interval?: number | undefined;
   /** Enable retry on push failure (default: false) */
-  retry?: boolean;
+  retry?: boolean | undefined;
   /** Maximum retries (default: 3) */
-  maxRetries?: number;
+  maxRetries?: number | undefined;
 }
 
 /**

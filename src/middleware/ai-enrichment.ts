@@ -15,13 +15,13 @@ export interface AiEnrichmentOptions {
    * Only trigger for logs at or above this level.
    * Default: ERROR
    */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
 
   /**
    * Field name to store the analysis result in `entry.meta`.
    * Default: 'ai_analysis'
    */
-  targetField?: string;
+  targetField?: string | undefined;
 
   /**
    * Custom analyzer function.
@@ -35,13 +35,13 @@ export interface AiEnrichmentOptions {
    * Timeout in milliseconds for the AI call.
    * Default: 2000ms (fail fast to avoid blocking for too long)
    */
-  timeout?: number;
+  timeout?: number | undefined;
 
   /**
    * If true, errors in the analyzer are swallowed (logged to console.error but don't crash).
    * Default: true
    */
-  swallowErrors?: boolean;
+  swallowErrors?: boolean | undefined;
 }
 
 /**

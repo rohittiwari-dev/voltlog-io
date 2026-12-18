@@ -17,15 +17,15 @@ export interface FileTransportOptions {
    * Filename pattern. Use `%DATE%` for YYYY-MM-DD.
    * Default: `app-%DATE%.log`
    */
-  filename?: string;
+  filename?: string | undefined;
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /**
    * Maximum file size in bytes before rotating to a new file.
    * When exceeded, the current file is renamed with a numeric suffix.
    * Default: no size limit (daily rotation only).
    */
-  maxSize?: number;
+  maxSize?: number | undefined;
 }
 
 /**

@@ -13,17 +13,17 @@ export interface DatadogTransportOptions {
   /** Datadog API Key */
   apiKey: string;
   /** Datadog Site (default: datadoghq.com) */
-  site?: string; // e.g., datadoghq.eu
+  site?: string | undefined; // e.g., datadoghq.eu
   /** Service name tag */
-  service?: string;
+  service?: string | undefined;
   /** Source tag (default: nodejs) */
-  ddSource?: string;
+  ddSource?: string | undefined;
   /** Hostname override */
-  hostname?: string;
+  hostname?: string | undefined;
   /** Tags (comma separated: env:prod,version:1.0) */
-  tags?: string;
+  tags?: string | undefined;
   /** Transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
 }
 
 /**

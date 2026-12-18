@@ -12,12 +12,12 @@ export interface DeduplicationOptions<TMeta = Record<string, unknown>> {
    * Logs matching the key within this window will be aggregated.
    * Default: 1000ms
    */
-  windowMs?: number;
+  windowMs?: number | undefined;
   /**
    * Function to generate a unique key for deduplication.
    * Default: uses `entry.message` + `entry.level`
    */
-  keyFn?: (entry: LogEntry<TMeta>) => string;
+  keyFn?: ((entry: LogEntry<TMeta>) => string) | undefined;
 }
 
 interface DedupState<TMeta> {

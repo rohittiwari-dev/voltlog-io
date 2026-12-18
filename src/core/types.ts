@@ -159,17 +159,21 @@ export interface TimerResult<TMeta = Record<string, unknown>> {
 
 export interface LoggerOptions<TMeta = Record<string, unknown>> {
   /** Minimum log level (default: INFO) */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Transports for log output */
-  transports?: Transport<TMeta>[];
+  transports?: Transport<TMeta>[] | undefined;
   /** Middleware pipeline */
-  middleware?: LogMiddleware<TMeta>[];
-  /** Alert rules */
-  alerts?: AlertRule<TMeta>[];
+  middleware?: LogMiddleware<TMeta>[] | undefined;
+  /** Alert rules, checked after redaction (see `alertMiddleware`) */
+  alerts?: AlertRule<TMeta>[] | undefined;
   /** Default bound context for all log entries */
-  context?: Record<string, unknown>;
-  /** Field paths to auto-redact (e.g. ['idToken', 'password']) */
-  redact?: string[];
+  context?: Record<string, unknown> | undefined;
+  /**
+   * Keys to mask in `meta` and `context`, at any depth and in any case
+   * (e.g. ['idToken', 'password']). Runs after `middleware`, so transports
+   * and alert callbacks only see `[REDACTED]`.
+   */
+  redact?: string[] | undefined;
   /**
    * When to include error stack traces:
    * - `true` — always include
@@ -177,22 +181,23 @@ export interface LoggerOptions<TMeta = Record<string, unknown>> {
    * - `LogLevelName` — include at this level and above
    * Default: 'ERROR'
    */
-  includeStack?: boolean | LogLevelName;
+  includeStack?: boolean | LogLevelName | undefined;
   /**
-   * Exchange log mode:
-   * - `true` — exchange logs alongside normal logs
-   * - `'only'` — only exchange-formatted logs
-   * - `false` — disabled (default)
+   * Which entries reach the transports, by whether they are OCPP exchange
+   * entries (meta with `action` and `messageType`, as `prettyTransport` formats):
+   * - unset or `true` — every entry (default)
+   * - `'only'` — only exchange entries
+   * - `false` — every entry except exchange entries
    */
-  exchangeLog?: boolean | "only";
+  exchangeLog?: boolean | "only" | undefined;
   /** Custom timestamp function (default: Date.now) */
-  timestamp?: () => number;
+  timestamp?: (() => number) | undefined;
   /**
    * Custom ID generator function.
    * Default: `crypto.randomUUID()` (native, fast).
    * Set to `false` to disable ID generation entirely for max performance.
    */
-  idGenerator?: (() => string) | false;
+  idGenerator?: ((() => string) | false) | undefined;
 }
 
 // ─── Logger Interface ────────────────────────────────────────────

@@ -13,11 +13,11 @@ export interface DiscordTransportOptions {
   /** Discord Webhook URL */
   webhookUrl: string;
   /** Minimum log level (default: ERROR) */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Username override */
-  username?: string;
+  username?: string | undefined;
   /** Avatar URL override */
-  avatarUrl?: string;
+  avatarUrl?: string | undefined;
 }
 
 /**

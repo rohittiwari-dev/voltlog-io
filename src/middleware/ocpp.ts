@@ -33,12 +33,12 @@ export interface OcppMiddlewareOptions {
    * Automatically compute payload size from meta if not set.
    * Default: true
    */
-  autoPayloadSize?: boolean;
+  autoPayloadSize?: boolean | undefined;
   /**
    * Propagate correlationId from meta to entry.correlationId.
    * Default: true
    */
-  propagateCorrelationId?: boolean;
+  propagateCorrelationId?: boolean | undefined;
 }
 
 /**

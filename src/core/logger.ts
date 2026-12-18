@@ -43,6 +43,8 @@ const randomUUID: () => string =
           return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
         });
 
+import { alertMiddleware } from "../middleware/alert.js";
+import { redactionMiddleware } from "../middleware/redaction.js";
 import { resolveLevel, shouldIncludeStack, shouldLog } from "./levels.js";
 import { composeMiddleware, fanOutToTransports } from "./pipeline.js";
 import {
@@ -53,6 +55,7 @@ import {
   type LogLevelName,
   LogLevelValueMap,
   type LogMiddleware,
+  type OcppExchangeMeta,
   type TimerResult,
   type Transport,
 } from "./types.js";
@@ -63,6 +66,8 @@ class LoggerImpl<TMeta = Record<string, unknown>> implements Logger<TMeta> {
   private _level: number;
   private _transports: Transport<TMeta>[];
   private _middlewareList: LogMiddleware<TMeta>[];
+  /** Built from `redact`, `alerts` and `exchangeLog`; always after `_middlewareList` */
+  private _builtInMiddleware: LogMiddleware<TMeta>[];
   private _pipeline: (entry: LogEntry<TMeta>) => void;
   private _context: Record<string, unknown>;
   private _includeStack: boolean | LogLevelName;
@@ -78,6 +83,7 @@ class LoggerImpl<TMeta = Record<string, unknown>> implements Logger<TMeta> {
     this._timestampFn = options.timestamp ?? Date.now;
     this._idFn =
       options.idGenerator !== undefined ? options.idGenerator : randomUUID;
+    this._builtInMiddleware = builtInMiddleware(options);
     this._pipeline = this._buildPipeline();
   }
 
@@ -246,10 +252,43 @@ class LoggerImpl<TMeta = Record<string, unknown>> implements Logger<TMeta> {
   }
 
   private _buildPipeline(): (entry: LogEntry<TMeta>) => void {
-    return composeMiddleware(this._middlewareList, (entry) => {
+    const chain = [...this._middlewareList, ...this._builtInMiddleware];
+    return composeMiddleware(chain, (entry) => {
       fanOutToTransports(entry, this._transports, this._level);
     });
   }
+}
+
+// ─── Built-in Middleware ────────────────────────────────────────
+
+/** An OCPP exchange entry, as `prettyTransport` formats one */
+function isExchangeEntry<TMeta>(entry: LogEntry<TMeta>): boolean {
+  const meta = entry.meta as Partial<OcppExchangeMeta> | undefined;
+  return Boolean(meta?.action && meta.messageType);
+}
+
+/**
+ * Middleware for the `redact`, `alerts` and `exchangeLog` options. Redaction
+ * runs first, so alert callbacks and transports only see masked values.
+ */
+function builtInMiddleware<TMeta>(
+  options: LoggerOptions<TMeta>,
+): LogMiddleware<TMeta>[] {
+  const chain: LogMiddleware<TMeta>[] = [];
+  if (options.redact && options.redact.length > 0) {
+    chain.push(redactionMiddleware<TMeta>({ paths: options.redact }));
+  }
+  if (options.alerts && options.alerts.length > 0) {
+    chain.push(alertMiddleware<TMeta>(options.alerts));
+  }
+  const mode = options.exchangeLog;
+  if (mode === "only" || mode === false) {
+    const keepExchanges = mode === "only";
+    chain.push((entry, next) => {
+      if (isExchangeEntry(entry) === keepExchanges) next(entry);
+    });
+  }
+  return chain;
 }
 
 // ─── Error Serialization ─────────────────────────────────────────

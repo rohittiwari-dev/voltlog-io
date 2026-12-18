@@ -27,15 +27,15 @@ export interface SamplingOptions<TMeta = Record<string, unknown>> {
    * Entries with the same key share a rate limit.
    * Default: uses `entry.message`
    */
-  keyFn?: (entry: LogEntry<TMeta>) => string;
+  keyFn?: ((entry: LogEntry<TMeta>) => string) | undefined;
   /** Maximum entries allowed per key per window (default: 100) */
-  maxPerWindow?: number;
+  maxPerWindow?: number | undefined;
   /** Time window in ms (default: 60000 = 1 minute) */
-  windowMs?: number;
+  windowMs?: number | undefined;
   /** Probability to keep a log (0 to 1). Default: 1 (keep all) */
-  sampleRate?: number;
+  sampleRate?: number | undefined;
   /** Logs at this level or higher always pass. Default: 40 (WARN) */
-  priorityLevel?: number;
+  priorityLevel?: number | undefined;
 }
 
 interface BucketEntry {

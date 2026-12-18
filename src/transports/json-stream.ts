@@ -33,12 +33,12 @@ export interface JsonStreamTransportOptions {
   /** Writable stream to output to (e.g. fs.createWriteStream, process.stdout) */
   stream: NodeJS.WritableStream;
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /**
    * Custom serializer. Return the string to write.
    * Default: JSON.stringify(entry) + '\n'
    */
-  serializer?: (entry: LogEntry) => string;
+  serializer?: ((entry: LogEntry) => string) | undefined;
 }
 
 /**

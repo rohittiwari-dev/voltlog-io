@@ -14,11 +14,11 @@ export interface SlackTransportOptions {
   /** Slack Incoming Webhook URL */
   webhookUrl: string;
   /** Filter level (default: ERROR) */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Custom username (overrides webhook default) */
-  username?: string;
+  username?: string | undefined;
   /** Custom icon emoji (overrides webhook default) */
-  iconEmoji?: string;
+  iconEmoji?: string | undefined;
 }
 
 /**

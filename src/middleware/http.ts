@@ -35,11 +35,13 @@ export interface HttpLoggerOptions<TReq = any, TRes = any> {
   reqMapper: HttpRequestMapper<TReq>;
   resMapper: HttpResponseMapper<TRes>;
   /** Log level to use for HTTP requests (default: INFO) */
-  level?: "TRACE" | "DEBUG" | "INFO" | "WARN" | "ERROR" | "FATAL";
+  level?: "TRACE" | "DEBUG" | "INFO" | "WARN" | "ERROR" | "FATAL" | undefined;
   /** Extract specific dynamic context values from the request to add to meta */
-  extractContext?: (req: TReq, res: TRes) => Record<string, unknown>;
+  extractContext?:
+    | ((req: TReq, res: TRes) => Record<string, unknown>)
+    | undefined;
   /** Function to skip logging certain requests (e.g., /health) */
-  skip?: (req: TReq) => boolean;
+  skip?: ((req: TReq) => boolean) | undefined;
 }
 
 /**

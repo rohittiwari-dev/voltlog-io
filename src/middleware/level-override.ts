@@ -13,12 +13,12 @@ export interface LevelOverrideOptions {
    * Header name or meta key to trigger override.
    * Default: 'x-log-level'
    */
-  key?: string;
+  key?: string | undefined;
   /**
    * If true, removes the trigger key from metadata before logging.
    * Default: true
    */
-  cleanup?: boolean;
+  cleanup?: boolean | undefined;
 }
 
 /**

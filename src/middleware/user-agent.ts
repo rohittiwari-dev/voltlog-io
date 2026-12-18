@@ -12,13 +12,13 @@ export interface UserAgentOptions {
    * Field to look for user agent string (source).
    * Default checks `entry.meta.userAgent`, `entry.meta['user-agent']`, or context.
    */
-  sourceField?: string;
+  sourceField?: string | undefined;
 
   /**
    * Field to store the parsed info (target).
    * Default: 'client'
    */
-  targetField?: string;
+  targetField?: string | undefined;
 }
 
 /**

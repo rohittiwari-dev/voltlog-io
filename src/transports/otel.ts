@@ -51,15 +51,15 @@ export interface OtelTransportOptions {
   /** Service name reported to the collector */
   serviceName: string;
   /** Additional resource attributes (e.g. deployment.environment, service.version) */
-  resource?: Record<string, string>;
+  resource?: Record<string, string> | undefined;
   /** Extra headers (e.g. signoz-access-token, Authorization) */
-  headers?: Record<string, string>;
+  headers?: Record<string, string> | undefined;
   /** Transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Batch size before flush (default: 20) */
-  batchSize?: number;
+  batchSize?: number | undefined;
   /** Batch interval in ms (default: 5000) */
-  interval?: number;
+  interval?: number | undefined;
 }
 
 // Map voltlog-io levels to OTel severity numbers

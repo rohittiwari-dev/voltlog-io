@@ -20,9 +20,9 @@ import type { LogEntry, Transport } from "../core/types.js";
 
 export interface BatchTransportOptions {
   /** Number of entries to buffer before flushing (default: 100) */
-  batchSize?: number;
+  batchSize?: number | undefined;
   /** Max time in ms to wait before flushing a partial batch (default: 5000) */
-  flushIntervalMs?: number;
+  flushIntervalMs?: number | undefined;
 }
 
 /**

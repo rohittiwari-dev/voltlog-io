@@ -40,15 +40,15 @@ import {
 
 export interface PrettyTransportOptions {
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Show timestamps (default: true) */
-  timestamps?: boolean;
+  timestamps?: boolean | undefined;
   /** Use colors in output (default: true) */
-  colors?: boolean;
+  colors?: boolean | undefined;
   /** Hide meta object in output (default: false) */
-  hideMeta?: boolean;
+  hideMeta?: boolean | undefined;
   /** Pretty-print meta object with indentation (default: false) */
-  prettyMeta?: boolean;
+  prettyMeta?: boolean | undefined;
 }
 
 // ─── ANSI Color Codes ────────────────────────────────────────────

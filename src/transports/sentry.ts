@@ -21,9 +21,9 @@ export interface SentryTransportOptions {
   /** Configured Sentry instance/hub */
   sentry: SentryInstance;
   /** Minimum level to trigger captureException (default: ERROR) */
-  errorLevel?: LogLevelName;
+  errorLevel?: LogLevelName | undefined;
   /** Minimum level to send breadcrumbs (default: INFO) */
-  breadcrumbLevel?: LogLevelName;
+  breadcrumbLevel?: LogLevelName | undefined;
 }
 
 import { resolveLevel } from "../core/levels.js";

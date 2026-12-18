@@ -11,13 +11,13 @@ export interface IpMiddlewareOptions {
    * Field name to store the extracted IP in `entry.meta`.
    * Default: 'ip'
    */
-  fieldName?: string;
+  fieldName?: string | undefined;
 
   /**
    * Custom list of headers/keys to check for IP address.
    * Default: ['x-forwarded-for', 'x-real-ip', 'req.ip', 'ip']
    */
-  headerKeys?: string[];
+  headerKeys?: string[] | undefined;
 }
 
 /**

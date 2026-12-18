@@ -22,17 +22,17 @@ import {
 
 export interface ConsoleTransportOptions {
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /**
    * Use appropriate console method per level (console.warn, console.error, etc.).
    * Default: true
    */
-  useConsoleLevels?: boolean;
+  useConsoleLevels?: boolean | undefined;
   /**
    * Format the entry before outputting. Return any value that console.log can handle.
    * Default: serializes to JSON string.
    */
-  formatter?: (entry: LogEntry) => unknown;
+  formatter?: ((entry: LogEntry) => unknown) | undefined;
 }
 
 /**

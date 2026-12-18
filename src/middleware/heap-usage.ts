@@ -12,7 +12,7 @@ export interface HeapUsageOptions {
    * Field name to store memory stats in `entry.meta`.
    * Default: 'memory'
    */
-  fieldName?: string;
+  fieldName?: string | undefined;
 }
 
 /**

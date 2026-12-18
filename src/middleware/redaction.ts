@@ -25,9 +25,9 @@ export interface RedactionOptions {
   /** Field paths to redact (case-insensitive matching) */
   paths: string[];
   /** Replacement value (default: '[REDACTED]') */
-  replacement?: string;
+  replacement?: string | undefined;
   /** Also redact matching keys in nested objects (default: true) */
-  deep?: boolean;
+  deep?: boolean | undefined;
 }
 
 /**

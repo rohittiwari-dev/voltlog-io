@@ -26,18 +26,18 @@ import type { LogEntry, LogLevelName, Transport } from "../core/types.js";
 
 export interface RingBufferTransportOptions {
   /** Maximum number of entries to keep (default: 1000) */
-  maxSize?: number;
+  maxSize?: number | undefined;
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
 }
 
 export interface RingBufferQueryOptions {
   /** Filter by minimum level */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /** Return only entries after this timestamp */
-  since?: number;
+  since?: number | undefined;
   /** Maximum entries to return (default: all) */
-  limit?: number;
+  limit?: number | undefined;
 }
 
 export interface RingBufferTransport extends Transport {

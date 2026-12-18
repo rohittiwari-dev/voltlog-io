@@ -14,12 +14,12 @@ export interface BrowserJsonStreamTransportOptions {
    */
   stream: WritableStream<string>;
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /**
    * Custom serializer. Return the string to write.
    * Default: JSON.stringify(entry) + '\n'
    */
-  serializer?: (entry: LogEntry) => string;
+  serializer?: ((entry: LogEntry) => string) | undefined;
 }
 
 /**

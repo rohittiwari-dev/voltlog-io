@@ -1,5 +1,19 @@
 # voltlog-io
 
+## 1.0.9
+
+### Patch Changes
+
+- fix: `createLogger` applies `redact`, `alerts` and `exchangeLog`; options accept `undefined`; `voltlog-io/client` types resolve under `node10`
+
+  - **`redact`, `alerts` and `exchangeLog` now work.** Before, `createLogger` accepted them and ignored them, so `redact: ["password"]` sent passwords to every transport. They now run after your `middleware`, in this order:
+    - `redact` masks the listed keys in `meta` and `context`, the same as `redactionMiddleware`.
+    - `alerts` fires each rule, the same as `alertMiddleware`. Alert callbacks see the redacted entry.
+    - `exchangeLog: "only"` passes only OCPP exchange entries (meta with `action` and `messageType`), and `false` drops them. Unset or `true` passes every entry, as before.
+  - **Options accept `undefined`.** Every optional field of `LoggerOptions` and the middleware and transport options is typed `| undefined`. Under `exactOptionalPropertyTypes`, `level: env.X ? "DEBUG" : undefined` compiles. An option given as `undefined` keeps its default, as it already did at run time.
+  - **`voltlog-io/client` types resolve under `node10`.** `typesVersions` maps `client` to `dist/browser/client.d.ts`. Before, `import type { LogEntry } from "voltlog-io/client"` failed with TS2307 under `moduleResolution: node10`, the default for `module: commonjs` before TypeScript 6, in user code and in the declarations of packages that use it.
+  - **ES modules get the ES module declarations.** Each entry in `exports` gives `import` its `.d.mts` and `require` its `.d.ts`. Before, one `.d.ts` served both. Runtime files are unchanged.
+
 ## 1.0.8
 
 ### Patch Changes

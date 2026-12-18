@@ -66,20 +66,20 @@ export interface RedisTransportOptions {
   /** Redis client instance (e.g. `new Redis()` from ioredis) */
   client: RedisClient;
   /** Redis Stream key to publish to (default: 'logs') */
-  streamKey?: string;
+  streamKey?: string | undefined;
   /**
    * Max approximate stream length — older entries are trimmed.
    * Uses MAXLEN ~ (approximate) to keep the stream bounded.
    * Default: no limit.
    */
-  maxLen?: number;
+  maxLen?: number | undefined;
   /** Per-transport level filter */
-  level?: LogLevelName;
+  level?: LogLevelName | undefined;
   /**
    * Custom field mapper — convert LogEntry to flat key-value pairs for Redis.
    * Default: serializes the entire entry as JSON under a single 'data' field.
    */
-  fieldMapper?: (entry: LogEntry) => Record<string, string>;
+  fieldMapper?: ((entry: LogEntry) => Record<string, string>) | undefined;
 }
 
 /**

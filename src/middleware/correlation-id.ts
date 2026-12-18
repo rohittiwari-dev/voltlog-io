@@ -15,12 +15,12 @@ export interface CorrelationIdOptions {
    * Header name or meta key to check for existing ID.
    * Default: 'x-correlation-id' (and checks 'traceId', 'correlationId')
    */
-  header?: string;
+  header?: string | undefined;
   /**
    * Function to generate new IDs.
    * Default: cuid2
    */
-  generator?: () => string;
+  generator?: (() => string) | undefined;
 }
 
 /**
